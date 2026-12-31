@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 460" width="980" height="460" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif">
+  <defs>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#d63031"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#00897b"/>
+    </marker>
+    <marker id="arrow-teal-sm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#00897b"/>
+    </marker>
+    <marker id="arrow-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#555"/>
+    </marker>
+  </defs>
+
+  <!-- Clean white background (readable in both light & dark themes) -->
+  <rect x="0" y="0" width="980" height="460" rx="10" fill="#ffffff" stroke="#e0e4e8" stroke-width="1.2"/>
+
+  <!-- Panel (a) title & subtitle (centered at x = 252.5, plenty of margin) -->
+  <text x="252.5" y="26" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b">(a) State-Space Geometry: Tangent Projection</text>
+  <text x="252.5" y="44" text-anchor="middle" font-size="11.5" fill="#475569">∇d<tspan baseline-shift="sub" font-size="8.5">θ</tspan> ≈ σ⁻² Cov(x₀ | x) projects −∇c onto T𝒮</text>
+
+  <!-- Panel (b) title & subtitle (centered at x = 727.5, plenty of margin) -->
+  <text x="727.5" y="26" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b">(b) Spatial Field View: Correlation Propagation</text>
+  <text x="727.5" y="44" text-anchor="middle" font-size="11.5" fill="#475569">Observed stations (i ∈ Ω) vs. all grid cells (j)</text>
+
+  <!-- Shift both panel frames down by 16px to leave generous header room -->
+  <g transform="translate(0, 16)">
+
+    <!-- ==================================================================== -->
+    <!-- PANEL (a): State-space geometry — projecting -∇c onto T_x S          -->
+    <!-- ==================================================================== -->
+    <rect x="30" y="44" width="445" height="372" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+
+    <!-- Constraint set C: vertical line x = 345 -->
+    <line x1="345" y1="62" x2="345" y2="395" stroke="#2e7d32" stroke-width="2.2" stroke-dasharray="7,5"/>
+    <text x="337" y="76" text-anchor="end" font-size="12.5" font-weight="700" fill="#2e7d32">Constraint set 𝒞</text>
+    <text x="337" y="92" text-anchor="end" font-size="11" fill="#2e7d32">(c(x₀) = 0)</text>
+
+    <!-- Curved Data Manifold S: M 85 330 Q 210 280 410 100 -->
+    <path d="M 85 330 Q 210 280 410 100" fill="none" stroke="#1e40af" stroke-width="3.2" stroke-linecap="round"/>
+    <text x="64" y="352" font-size="12.5" font-weight="700" fill="#1e40af">Data manifold 𝒮</text>
+
+    <!-- Local tangent space T_{x0} S at x_hat = (181.7, 279.1) -->
+    <line x1="125" y1="314.9" x2="322" y2="190.5" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,4"/>
+    <text x="275" y="182" font-size="11.5" font-style="italic" fill="#475569">T𝒮 (tangent)</text>
+
+    <!-- Route 2 dashed continuation to off-manifold point (345, 279.1) -->
+    <line x1="296.7" y1="279.1" x2="345" y2="279.1" stroke="#d63031" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+    <!-- Orthogonal projection drop line from tip of -∇c (296.7, 279.1) to P (263.9, 227.2) -->
+    <line x1="296.7" y1="279.1" x2="263.9" y2="227.2" stroke="#64748b" stroke-width="1.3" stroke-dasharray="3,3"/>
+    <!-- Exact 90-degree right-angle symbol at P = (263.9, 227.2) -->
+    <path d="M 255.4 232.5 L 260.8 241.0 L 269.2 235.7" fill="none" stroke="#64748b" stroke-width="1.2"/>
+
+    <!-- Raw gradient descent vector -∇c(x_hat) -->
+    <line x1="181.7" y1="279.1" x2="293" y2="279.1" stroke="#d63031" stroke-width="2.5" marker-end="url(#arrow-red)"/>
+    <text x="242" y="299" text-anchor="middle" font-size="12" font-weight="700" fill="#d63031">−∇c(x̂₀)</text>
+
+    <!-- Projected gradient vector -(∇d_theta)^T ∇c along tangent T S -->
+    <line x1="181.7" y1="279.1" x2="261.2" y2="228.9" stroke="#00897b" stroke-width="2.8" marker-end="url(#arrow-teal)"/>
+    <text x="152" y="230" text-anchor="middle" font-size="11.5" font-weight="700" fill="#00897b">−(∇d<tspan baseline-shift="sub" font-size="8.5">θ</tspan>)ᵀ ∇c</text>
+    <text x="152" y="245" text-anchor="middle" font-size="10.5" fill="#00897b">≈ −P<tspan baseline-shift="sub" font-size="8">T𝒮</tspan> ∇c</text>
+
+    <!-- Curved PPR optimizer trajectory walking along S toward C ∩ S -->
+    <path d="M 186 276 Q 222 254 233 244" fill="none" stroke="#00897b" stroke-width="2" marker-end="url(#arrow-teal-sm)"/>
+    <path d="M 238 240 Q 266 220 286 204" fill="none" stroke="#00897b" stroke-width="2" marker-end="url(#arrow-teal-sm)"/>
+    <path d="M 293 199 Q 320 177 338 162" fill="none" stroke="#00897b" stroke-width="2" marker-end="url(#arrow-teal-sm)"/>
+    <text x="276" y="138" text-anchor="middle" font-size="11" font-weight="600" fill="#00897b">Route 3 (PPR): walks</text>
+    <text x="276" y="152" text-anchor="middle" font-size="11" font-weight="600" fill="#00897b">along 𝒮 as T𝒮 rotates</text>
+
+    <!-- Starting point x_hat = d_theta(x_t) -->
+    <circle cx="181.7" cy="279.1" r="5.5" fill="#1e40af" stroke="#ffffff" stroke-width="1.8"/>
+    <line x1="181.7" y1="286" x2="181.7" y2="305" stroke="#475569" stroke-width="1" stroke-dasharray="2,2"/>
+    <text x="181.7" y="319" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">x̂₀ = d<tspan baseline-shift="sub" font-size="8.5">θ</tspan>(xₜ)</text>
+
+    <!-- Off-manifold Route 2 endpoint: red X at (345, 279.1) -->
+    <g stroke="#d63031" stroke-width="2.6" stroke-linecap="round">
+      <line x1="339" y1="273.1" x2="351" y2="285.1"/>
+      <line x1="351" y1="273.1" x2="339" y2="285.1"/>
+    </g>
+    <text x="355" y="275" font-size="11" font-weight="700" fill="#d63031">Route 2 lands</text>
+    <text x="355" y="289" font-size="11" fill="#d63031">in 𝒞 \ 𝒮 (off 𝒮)</text>
+
+    <!-- Target intersection star S ∩ C at (345, 156.7) -->
+    <polygon points="345,146.7 347.9,153.0 354.8,153.7 349.6,158.3 351.0,165.1 345,161.6 339.0,165.1 340.4,158.3 335.2,153.7 342.1,153.0"
+             fill="#f59e0b" stroke="#78350f" stroke-width="1.2"/>
+    <text x="358" y="154" font-size="12" font-weight="700" fill="#b45309">𝒞 ∩ 𝒮</text>
+    <text x="358" y="168" font-size="10.5" fill="#92400e">(feasible &amp; realistic)</text>
+
+    <!-- Mini caption box inside Panel (a) -->
+    <rect x="44" y="366" width="417" height="38" rx="4" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="252.5" y="382" text-anchor="middle" font-size="10.5" fill="#334155">Route 2 follows raw −∇c straight off 𝒮; PPR projects −∇c onto T𝒮 at every</text>
+    <text x="252.5" y="396" text-anchor="middle" font-size="10.5" fill="#334155">optimiser step so the clean estimate stays anchored to the data manifold 𝒮.</text>
+
+    <!-- ==================================================================== -->
+    <!-- PANEL (b): Physical-field view — smooth covariance propagation       -->
+    <!-- ==================================================================== -->
+    <rect x="505" y="44" width="445" height="372" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+
+    <!-- Axes -->
+    <line x1="545" y1="330" x2="932" y2="330" stroke="#555" stroke-width="1.3" marker-end="url(#arrow-axis)"/>
+    <line x1="545" y1="330" x2="545" y2="75" stroke="#555" stroke-width="1.3" marker-end="url(#arrow-axis)"/>
+    <text x="928" y="346" text-anchor="end" font-size="11" fill="#475569">grid location j</text>
+    <text x="537" y="84" text-anchor="end" font-size="11" fill="#475569">x₀[j]</text>
+
+    <!-- Vertical station markers i1 = 630, i2 = 786 -->
+    <line x1="630" y1="125" x2="630" y2="330" stroke="#d97706" stroke-width="1.1" stroke-dasharray="3,4" opacity="0.7"/>
+    <line x1="786" y1="175" x2="786" y2="330" stroke="#d97706" stroke-width="1.1" stroke-dasharray="3,4" opacity="0.7"/>
+    <text x="630" y="345" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">i₁ ∈ Ω</text>
+    <text x="786" y="345" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">i₂ ∈ Ω</text>
+
+    <!-- Shaded correlation-propagation highlight between initial and PPR curves -->
+    <path d="M 545 255 C 630 210, 740 305, 925 268
+             L 925 268 C 862 266, 818 208, 786 208
+             C 758 208, 742 232, 712 232
+             C 682 232, 662 152, 630 152
+             C 598 152, 578 242, 545 252 Z"
+          fill="#00897b" opacity="0.11"/>
+
+    <!-- Initial unconstrained denoised profile d_theta(x_t) -->
+    <path d="M 545 255 C 630 210, 740 305, 925 268"
+          fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="6,4"/>
+
+    <!-- Route 2 (naive clean-space projection): flat everywhere else, sharp spikes at i1, i2 -->
+    <path d="M 545 255 C 585 234, 608 240, 624 244.5
+             L 630 152 L 636 245.5
+             C 685 258, 735 280, 780 274.5
+             L 786 208 L 792 274
+             C 840 274, 882 273, 925 268"
+          fill="none" stroke="#d63031" stroke-width="2.1" stroke-linejoin="miter"/>
+
+    <!-- Route 3 (PPR projecting through d_theta): smooth correlated adjustment passing through both stars -->
+    <path d="M 545 252
+             C 578 242, 598 152, 630 152
+             C 662 152, 682 232, 712 232
+             C 742 232, 758 208, 786 208
+             C 818 208, 862 266, 925 268"
+          fill="none" stroke="#00897b" stroke-width="2.8" stroke-linecap="round"/>
+
+    <!-- Observed station stars at (630, 152) and (786, 208) -->
+    <polygon points="630,142 632.9,148.3 639.8,149.0 634.6,153.6 636.0,160.4 630,156.9 624.0,160.4 625.4,153.6 620.2,149.0 627.1,148.3"
+             fill="#f59e0b" stroke="#78350f" stroke-width="1.2"/>
+    <polygon points="786,198 788.9,204.3 795.8,205.0 790.6,209.6 792.0,216.4 786,212.9 780.0,216.4 781.4,209.6 776.2,205.0 783.1,204.3"
+             fill="#f59e0b" stroke="#78350f" stroke-width="1.2"/>
+
+    <!-- Callout annotations in Panel (b) -->
+    <text x="646" y="138" font-size="10.5" font-weight="700" fill="#b45309">obs y₁</text>
+    <text x="802" y="196" font-size="10.5" font-weight="700" fill="#b45309">obs y₂</text>
+
+    <!-- Pointing to spike discontinuity -->
+    <line x1="668" y1="185" x2="635" y2="185" stroke="#d63031" stroke-width="1" stroke-dasharray="2,2"/>
+    <text x="716" y="180" text-anchor="middle" font-size="10.5" font-weight="700" fill="#d63031">Route 2: spike</text>
+    <text x="716" y="193" text-anchor="middle" font-size="10.5" fill="#d63031">discontinuity (∉ 𝒮)</text>
+
+    <!-- Pointing to smooth correlation update -->
+    <line x1="848" y1="163" x2="834" y2="225" stroke="#00897b" stroke-width="1" stroke-dasharray="2,2"/>
+    <text x="852" y="142" text-anchor="middle" font-size="10.5" font-weight="700" fill="#00897b">PPR: Cov(x₀[j], x₀[i] | xₜ)</text>
+    <text x="852" y="156" text-anchor="middle" font-size="10.5" fill="#00897b">lifts neighbors smoothly</text>
+
+    <!-- Legend box inside Panel (b) -->
+    <rect x="520" y="360" width="415" height="44" rx="4" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+    <!-- Row 1 -->
+    <line x1="534" y1="374" x2="562" y2="374" stroke="#64748b" stroke-width="2" stroke-dasharray="5,3"/>
+    <text x="568" y="378" font-size="10.5" fill="#334155">Initial d<tspan baseline-shift="sub" font-size="8">θ</tspan>(xₜ)</text>
+
+    <line x1="658" y1="374" x2="686" y2="374" stroke="#d63031" stroke-width="2.1"/>
+    <text x="692" y="378" font-size="10.5" fill="#334155">Route 2 (spikes at i ∈ Ω)</text>
+
+    <!-- Row 2 -->
+    <line x1="534" y1="393" x2="562" y2="393" stroke="#00897b" stroke-width="2.8"/>
+    <text x="568" y="397" font-size="10.5" fill="#334155">Route 3 / PPR (smooth, ∈ 𝒞 ∩ 𝒮)</text>
+
+    <polygon points="780,387 781.9,391.2 786.5,391.7 783.0,394.8 784.0,399.3 780,397.0 776.0,399.3 777.0,394.8 773.5,391.7 778.1,391.2"
+             fill="#f59e0b" stroke="#78350f" stroke-width="1"/>
+    <text x="792" y="397" font-size="10.5" fill="#334155">Observed constraints</text>
+  </g>
+</svg>
